@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Analyzer + Review (Gemini)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="grid-overlay"></div>
+    <main class="container">
+      <header class="hero">
+        <p class="kicker">AI-Powered Engineering Assistant</p>
+        <h1>Code Analyzer <span class="grad-text">+ Review</span></h1>
+        <p class="subtitle">
+          Drop or paste code to get logic breakdown, flaws, robustness
+          improvements, complexity insights, and optimization suggestions.
+        </p>
+        <div class="badge-row">
+          <span class="badge">Default: gemini-3-flash-preview</span>
+          <span class="badge">Structured JSON Output</span>
+          <span class="badge">Complexity + Risk Focus</span>
+        </div>
+      </header>
+
+      <section class="panel input-panel">
+        <h2 class="panel-title">Input Workspace</h2>
+        <div class="input-grid">
+          <div class="form-col">
+            <div id="dropZone" class="drop-zone">
+              <strong>Drop a code file here</strong>
+              <span>or paste code below</span>
+            </div>
+
+            <label for="apiKey">Gemini API Key</label>
+            <input
+              id="apiKey"
+              type="password"
+              placeholder="Paste your Gemini API key"
+            />
+
+            <label for="modelOverride">Model override (optional)</label>
+            <input
+              id="modelOverride"
+              type="text"
+              placeholder="Default: gemini-3-flash-preview"
+            />
+
+            <label for="filename">Filename (optional)</label>
+            <input id="filename" type="text" placeholder="example.py" />
+
+            <label for="language">Language hint</label>
+            <select id="language">
+              <option value="">Auto</option>
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="java">Java</option>
+              <option value="c">C</option>
+              <option value="cpp">C++</option>
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+              <option value="php">PHP</option>
+              <option value="ruby">Ruby</option>
+            </select>
+          </div>
+          <div class="editor-col">
+            <label for="codeInput">Code</label>
+            <textarea
+              id="codeInput"
+              placeholder="Paste your code here..."
+              spellcheck="false"
+            ></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="analyzeBtn">Analyze Code</button>
+          <button id="clearBtn" class="secondary">Clear</button>
+        </div>
+
+        <p id="status" class="status"></p>
+      </section>
+
+      <section id="results" class="panel hidden">
+        <h2 class="panel-title">Analysis Result</h2>
+        <div class="result-toolbar">
+          <button id="copyMdBtn" class="secondary">Copy Markdown</button>
+          <button id="exportMdBtn" class="secondary">Export Markdown</button>
+          <button id="exportPdfBtn" class="secondary">Export PDF</button>
+        </div>
+        <div class="tabs" id="tabsNav">
+          <button class="tab-btn active" data-tab="overview">Overview</button>
+          <button class="tab-btn" data-tab="issues">Issues</button>
+          <button class="tab-btn" data-tab="complexity">Complexity</button>
+          <button class="tab-btn" data-tab="optimizations">Optimizations</button>
+        </div>
+        <div id="meta"></div>
+        <div id="resultContent"></div>
+      </section>
+
+      <footer class="footer-signature">
+        <p>Crafted and developed by <strong>Shalini Das</strong></p>
+        <p class="footer-links">
+          <a href="https://www.linkedin.com/in/shalini-d-b94919320/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span>|</span>
+          <a href="https://github.com/dshalini11" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
